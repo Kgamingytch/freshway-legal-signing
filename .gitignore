@@ -1,0 +1,4 @@
+.env
+docuseal/
+pg_data/
+caddy/

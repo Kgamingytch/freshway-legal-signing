@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FreshWay Legal — Document Signing</title>
+    <meta name="description" content="FreshWay Legal document signing portal, powered by DocuSeal." />
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background: #f6f4ef;
+        color: #1c2430;
+        line-height: 1.5;
+      }
+      main { max-width: 720px; margin: 0 auto; padding: 72px 24px 64px; }
+      .badge {
+        display: inline-block;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #0b5c4f;
+        background: #dff3ee;
+        border-radius: 999px;
+        padding: 4px 12px;
+        margin-bottom: 20px;
+      }
+      h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.02em; }
+      p { font-size: 18px; color: #475261; margin: 0 0 28px; max-width: 56ch; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
+      a.button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 16px;
+        padding: 14px 24px;
+        border-radius: 10px;
+        background: #14392f;
+        color: #ffffff;
+      }
+      a.button.secondary { background: #ffffff; color: #14392f; border: 1px solid #cdd5d2; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+      .card { background: #ffffff; border: 1px solid #e4e0d7; border-radius: 12px; padding: 20px; }
+      .card h2 { font-size: 15px; margin: 0 0 6px; }
+      .card p { font-size: 14px; margin: 0; color: #5b6674; }
+      footer { margin-top: 56px; font-size: 13px; color: #7a8491; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="badge">Powered by DocuSeal</span>
+      <h1>FreshWay Legal document signing</h1>
+      <p>Create templates, add fields, send documents for signature, sign online, and download the signed PDF. This portal runs on the open-source DocuSeal stack.</p>
+      <div class="actions">
+        <a class="button" id="open-signing" href="#">Open signing portal</a>
+        <a class="button secondary" id="send-docs" href="#">Send a document</a>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h2>Templates</h2>
+          <p>Upload a PDF once and place fields for name, signature, and date.</p>
+        </div>
+        <div class="card">
+          <h2>Signatures</h2>
+          <p>Clients get a secure link and sign from any device.</p>
+        </div>
+        <div class="card">
+          <h2>Signed PDFs</h2>
+          <p>Each completed document is stored and ready to download.</p>
+        </div>
+      </div>
+      <footer>FreshWay Legal · Self-hosted DocuSeal instance. Contact the administrator for an account.</footer>
+    </main>
+    <script src="/config.js"></script>
+    <script>
+      var base = (window.DOCUSEAL_URL || "").replace(/\/$/, "");
+      var target = base ? base + "/" : "#";
+      document.getElementById("open-signing").href = target || "#";
+      document.getElementById("send-docs").href = base ? base + "/templates" : "#";
+    </script>
+  </body>
+</html>
