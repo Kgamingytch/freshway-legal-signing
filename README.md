@@ -51,9 +51,22 @@ For local use, open `https://localhost` (Caddy uses a local certificate) or `htt
 
 Use any host that runs Docker Compose (VPS, Hetzner, DigitalOcean, Fly.io Machines, Render, Railway, and similar). Point your domain's DNS A/AAAA record to the server, set `HOST` in `.env` to that domain, and run `docker compose up -d`. Caddy gets the HTTPS certificate for you. Back up `./docuseal`, `./pg_data`, and `./caddy`.
 
+## No-Docker option: DocuSeal Cloud
+
+If you do not want to run a Docker server, use DocuSeal's official hosted cloud. It runs the same DocuSeal app for you.
+
+1. Create a free account at https://docuseal.com/sign_up (Basic plan: $0, unlimited templates and storage, 10 signature-request emails per month).
+2. Finish onboarding. DocuSeal gives your account a web address, for example `https://your-company.docuseal.com`.
+3. Set `window.DOCUSEAL_URL` in `config.js` to that address, then commit and push so Vercel updates the landing page.
+4. Sign in, create a template from a PDF, add fields, send it for signature, sign, and download the signed PDF. This works on the free plan through the web app.
+
+Notes:
+- The free Basic plan does not include the API, webhooks, or embedding. Those need Pro ($20 per user per month) or the free Developer Sandbox for API testing.
+- Custom domain, company logo, and unlimited emails need Pro.
+
 ## Vercel front page
 
-Vercel does not run Docker Compose stacks (it runs static sites and serverless functions, not long-lived containers with PostgreSQL and a local disk). So DocuSeal itself cannot run on Vercel.
+Vercel does not run Docker Compose stacks. Its serverless Functions have no persistent local disk, stop after a timeout, and scale to zero, so the DocuSeal server (Rails + PostgreSQL + background job worker + stored PDFs) is not a supported fit. Vercel's Container Runtime (beta) can run an OCI image, but DocuSeal still needs durable storage, a database, a long-lived worker, and large upload bodies that Vercel Functions do not provide. Use DocuSeal Cloud or a Docker host for the app.
 
 Instead, this repo is a Vercel project for the static front page. It links to the running DocuSeal instance:
 

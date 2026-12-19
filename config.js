@@ -1,3 +1,5 @@
-// Address of your running DocuSeal instance (the Docker Compose stack).
-// Change this one line after you deploy the stack on your server, then commit.
-window.DOCUSEAL_URL = "https://pv-0d92c3897080-agent37-2c02239a-1474-42a7-a745-1f657e25d383.freebuff.site";
+// Address of your running DocuSeal instance.
+// No Docker: create a free account at https://docuseal.com/sign_up and set this
+// to your DocuSeal Cloud address, for example https://your-company.docuseal.com
+// Then commit and push so Vercel redeploys the landing page.
+window.DOCUSEAL_URL = "https://console.docuseal.com";
